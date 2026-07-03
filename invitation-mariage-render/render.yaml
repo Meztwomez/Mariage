@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: invitation-mariage-rsvp
+    runtime: node
+    region: frankfurt
+    plan: starter
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATA_DIR
+        value: /var/data
+      - key: ADMIN_PASSWORD
+        sync: false
+    disk:
+      name: rsvp-data
+      mountPath: /var/data
+      sizeGB: 1

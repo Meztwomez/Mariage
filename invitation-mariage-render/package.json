@@ -1,0 +1,12 @@
+{
+  "name": "invitation-mariage-rsvp",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Site d'invitation de mariage avec RSVP et tableau de bord.",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

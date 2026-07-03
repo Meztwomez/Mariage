@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title id="pageTitle">Invitation mariage</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <main class="site-shell">
+      <section class="hero" aria-label="Invitation vidéo">
+        <div class="video-wrap">
+          <video class="invite-video" src="/assets/recommence.mp4" controls autoplay muted playsinline loop poster=""></video>
+        </div>
+        <button class="primary-action" type="button" id="detailsButton">
+          Renseigner vos informations
+        </button>
+      </section>
+
+      <section class="details" id="details" aria-label="Détails du mariage">
+        <div class="details-grid">
+          <article class="detail-panel intro-panel">
+            <p class="eyebrow">Célébration de mariage</p>
+            <h1 id="headline">Nous serions heureux de vous compter parmi nous</h1>
+            <p id="introText">
+              Retrouvez ici les informations pratiques de la cérémonie et confirmez votre présence.
+              Les mariés pourront consulter les réponses depuis leur tableau de bord.
+            </p>
+          </article>
+
+          <article class="detail-panel info-list">
+            <h2>Détails</h2>
+            <dl>
+              <div>
+                <dt>Date</dt>
+                <dd id="weddingDate">À personnaliser</dd>
+              </div>
+              <div>
+                <dt>Cérémonie</dt>
+                <dd id="weddingPlace">À personnaliser</dd>
+              </div>
+              <div>
+                <dt>Heure de la cérémonie</dt>
+                <dd id="weddingTime">À personnaliser</dd>
+              </div>
+              <div>
+                <dt>Réception</dt>
+                <dd id="receptionPlace">À personnaliser</dd>
+              </div>
+              <div>
+                <dt>Heure de la réception</dt>
+                <dd id="receptionTime">À personnaliser</dd>
+              </div>
+            </dl>
+          </article>
+        </div>
+
+        <form class="rsvp-form" id="rsvpForm">
+          <div class="form-heading">
+            <p class="eyebrow">RSVP</p>
+            <h2>Confirmer votre présence</h2>
+          </div>
+
+          <div class="form-grid">
+            <label>
+              Prénom
+              <input name="firstName" autocomplete="given-name" required>
+            </label>
+            <label>
+              Nom
+              <input name="lastName" autocomplete="family-name" required>
+            </label>
+            <label>
+              Numéro de téléphone
+              <input name="phone" autocomplete="tel" inputmode="tel" required>
+            </label>
+            <label>
+              Nombre de personnes
+              <input name="guests" type="number" min="1" max="10" value="1" required>
+            </label>
+          </div>
+
+          <fieldset class="presence-field">
+            <legend>Votre présence</legend>
+            <label class="choice">
+              <input type="radio" name="attendance" value="yes" required>
+              <span>Je serai présent(e)</span>
+            </label>
+            <label class="choice">
+              <input type="radio" name="attendance" value="no" required>
+              <span>Je ne pourrai pas venir</span>
+            </label>
+          </fieldset>
+
+          <label>
+            Message pour les mariés
+            <textarea name="message" rows="4" placeholder="Facultatif"></textarea>
+          </label>
+
+          <button class="submit-button" type="submit">Envoyer ma réponse</button>
+          <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+    </main>
+
+    <script src="/app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Tableau de bord mariés</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <main class="admin-shell">
+      <section class="admin-header">
+        <div>
+          <p class="eyebrow">Espace mariés</p>
+          <h1>Tableau de bord RSVP</h1>
+        </div>
+        <a class="text-link" href="/">Voir l'invitation</a>
+      </section>
+
+      <form class="login-panel" id="loginForm">
+        <label>
+          Mot de passe
+          <input name="password" type="password" autocomplete="current-password" required>
+        </label>
+        <button class="submit-button" type="submit">Se connecter</button>
+        <p class="form-status" id="loginStatus" role="status" aria-live="polite"></p>
+      </form>
+
+      <section class="dashboard is-hidden" id="dashboard">
+        <div class="stats-grid">
+          <article>
+            <span id="statTotal">0</span>
+            <p>Réponses</p>
+          </article>
+          <article>
+            <span id="statYes">0</span>
+            <p>Présents</p>
+          </article>
+          <article>
+            <span id="statNo">0</span>
+            <p>Absents</p>
+          </article>
+          <article>
+            <span id="statGuests">0</span>
+            <p>Personnes attendues</p>
+          </article>
+        </div>
+
+        <div class="toolbar">
+          <div class="tabs" role="tablist" aria-label="Filtrer les réponses">
+            <button class="tab is-active" type="button" data-filter="all">Tous</button>
+            <button class="tab" type="button" data-filter="yes">Présents</button>
+            <button class="tab" type="button" data-filter="no">Absents</button>
+          </div>
+          <a class="export-link" id="exportLink" href="#">Exporter CSV</a>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Invité</th>
+                <th>Téléphone</th>
+                <th>Présence</th>
+                <th>Personnes</th>
+                <th>Message</th>
+                <th>Réponse</th>
+              </tr>
+            </thead>
+            <tbody id="rsvpRows"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <script src="/admin.js"></script>
+  </body>
+</html>
